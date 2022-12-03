@@ -12,20 +12,67 @@ Examples:
 ```
 
 ### API Design
+
+***
+
 #### Get one item with detailed view
 ```
 /api/query/v1/items/getOne
 
-Query: 
-{
-   slug: string // required
-}
+Query
 
----
-Returns Item
+{
+  slug: string
+}
+```
+Returns `Item`: 
+```json
+{
+    "id": "0ab3fd6f-aa90-4b1f-a6b3-fdd17a3a3947",
+    "name": "Tesla Model 3",
+    "slug": "tesla-model-3",
+    "weight": {
+        "value": 1825,
+        "aditionalValue": 2000, /** Optional */
+        "isCa": false
+        /* In Gramm and 1e10 */
+    },
+    "source": "https://wikipedia.org/wiki/Tesla_Model_3", /** Optional */
+    "image": "daf4206b-c2f5-439c-b7be-d678f38f3185", /** URL to image Optional */
+    "tags": [{ // Other Issue
+        "name":"Tesla Model 3",
+        "slug":"tesla-model-3",
+        "count": 345
+    }],
+    "user": "arnorld doofenschmirtz"
+}
 ```
 
-Aktueller Mock: 
+***
+
+#### Get items list with pagination
+```
+/api/query/v1/items/getList
+
+Query
+
+{
+  page: number
+  limit: number
+}
+```
+Returns `Item`: 
+```json
+{
+    "total": 100,
+    "page": 0,
+    "itemsPerPage": 50,
+    "data": Items[]
+}
+```
+
+
+Aktueller Mock im Frontend: 
 ```
 {
     "/api/query/v1/items/getList": "/items",
