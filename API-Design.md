@@ -1,7 +1,7 @@
 ### Genereller Aufbau 
 
 ```
-/api/:kind/:version/:domainName:/:commandName
+/api/:kind/:version/:domainName/:commandName
 
 Examples:
 /api/query/v1/items/getList
