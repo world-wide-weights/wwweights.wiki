@@ -1,5 +1,3 @@
-#Architecture Overview
-
 This holds info graphics and illustrations of the application setup, architecture and interactions.
 
 ## Overview of current architecture understanding:
