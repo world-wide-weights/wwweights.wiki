@@ -1,2 +1,2 @@
 - Eventhandler and therefore projection is async => Update might be projected before create
-- 
+- Tags die weniger als x mal vorkommen sollen nicht als related ausgegeben werden da sie zu "spezifisch" sind.
