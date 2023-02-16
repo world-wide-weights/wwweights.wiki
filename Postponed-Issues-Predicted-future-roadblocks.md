@@ -7,3 +7,4 @@
 Also a case could be, that a suggestion suggests 2 good properties (1,2) and one bad (3).
 Now a suggestion that improves property 3 gets approved, but later since 1 and 2 from the other suggestion are also better, the 3rd property gets worsened.
 A solution to that would be splitting each suggestion in one suggestion per property. Eventstore stores one, but ReadDB gets it split, and approved will be handled separately, this would also enable, to show suggestions of multiple ppl on the same item if they suggested different properties.
+- If we create a deleteEvent, its the last event on the item, but if the eventHandling fails for deleting it, we have the item in the ReadDb and potentially another error when trying to create an item on the same slug => Have error events stored logged so we can rerun them.
