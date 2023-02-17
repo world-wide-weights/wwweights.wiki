@@ -9,3 +9,5 @@ Now a suggestion that improves property 3 gets approved, but later since 1 and 2
 A solution to that would be splitting each suggestion in one suggestion per property. Eventstore stores one, but ReadDB gets it split, and approved will be handled separately, this would also enable, to show suggestions of multiple ppl on the same item if they suggested different properties.
 - If we create a deleteEvent, its the last event on the item, but if the eventHandling fails for deleting it, we have the item in the ReadDb and potentially another error when trying to create an item on the same slug => Have error events stored logged so we can rerun them.
 - We have to implement learnings from ItSecurity, where we have to think about the implications and likeliness of issues and if we can deal with "minor inaccuracy of data"
+- In Microservices we get huge issues if something is handled in one service, and now sends information to another which is currently unavailable, it throws an error but it is not rlly handled.
+=> Better logging to fix errors later, or ask if other service is available before handling stuff entirely
